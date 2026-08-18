@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f7f9fc;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+/* Navigation */
+
+header {
+    width: 100%;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.logo span {
+    margin-right: 6px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #2563eb;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+/* Hero */
+
+.hero {
+    min-height: 650px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.small-title {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.15;
+    color: #111827;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #2563eb;
+}
+
+.hero-content > p:not(.small-title) {
+    max-width: 580px;
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    border: 1px solid #d1d5db;
+    color: #374151;
+    background: white;
+}
+
+.secondary-btn:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+
+/* Code Card */
+
+.python-card {
+    width: 470px;
+    background: #111827;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.code-top {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.code-top span {
+    width: 12px;
+    height: 12px;
+    background: #6b7280;
+    border-radius: 50%;
+}
+
+.python-card pre {
+    color: #e5e7eb;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.purple {
+    color: #c084fc;
+}
+
+.yellow {
+    color: #facc15;
+}
+
+.green {
+    color: #86efac;
+}
+
+.blue {
+    color: #60a5fa;
+}
+
+
+/* Common Section */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 25px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title p {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    color: #111827;
+    margin: 5px 0 10px;
+}
+
+.section-title span {
+    color: #6b7280;
+}
+
+
+/* About */
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+.text-btn {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card .icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+
+/* Topics */
+
+.topics-section {
+    max-width: 100%;
+    background: #f1f5f9;
+}
+
+.topic-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.topic-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    border-color: #93c5fd;
+}
+
+.topic-number {
+    color: #2563eb;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.topic-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.topic-card p {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+.topic-card a {
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Projects */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.project-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.project-card h3 {
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.project-card button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.project-card button:hover {
+    background: #1d4ed8;
+}
+
+
+/* Roadmap */
+
+.roadmap-section {
+    background: #f8fafc;
+}
+
+.roadmap {
+    max-width: 800px;
+    margin: auto;
+    position: relative;
+}
+
+.roadmap:before {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: #bfdbfe;
+}
+
+.roadmap-item {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.roadmap-circle {
+    min-width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    z-index: 1;
+}
+
+.roadmap-item h3 {
+    margin-bottom: 5px;
+}
+
+.roadmap-item p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+/* Resources */
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.resource-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.resource-card > span {
+    font-size: 40px;
+}
+
+.resource-card h3 {
+    margin: 15px 0 10px;
+}
+
+.resource-card p {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.resource-card a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+
+/* Contact */
+
+.contact-section {
+    background: #f1f5f9;
+}
+
+.contact-container {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.contact-info h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.contact-detail span {
+    font-size: 22px;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-family: inherit;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #2563eb;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.submit-btn:hover {
+    background: #1d4ed8;
+}
+
+
+/* Footer */
+
+footer {
+    background: #111827;
+    color: white;
+    padding: 45px 25px 20px;
+}
+
+.footer-content {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-content h2 {
+    margin-bottom: 8px;
+}
+
+.footer-content p {
+    color: #9ca3af;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.copyright {
+    max-width: 1150px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #374151;
+    color: #9ca3af;
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* Modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 450px;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-btn {
+    padding: 10px 25px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Login Modal Specific Styling */
+#loginModal {
+    display: flex; /* Shown by default at start */
+}
+
+#loginModal .modal-content {
+    text-align: left;
+}
+
+#loginModal .input-group {
+    margin-bottom: 15px;
+}
+
+
+/* Python Programs */
+.programs-section {
+    max-width: 100%;
+    background: #0f172a;
+    color: white;
+}
+
+.programs-section .section-title h2 {
+    color: white;
+}
+
+.programs-section .section-title span {
+    color: #cbd5e1;
+}
+
+.program-filter {
+    max-width: 1150px;
+    margin: 0 auto 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.program-filter button {
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: .25s;
+}
+
+.program-filter button:hover,
+.program-filter button.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+.program-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.program-card {
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+
+.program-card.hidden {
+    display: none;
+}
+
+.program-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid #334155;
+}
+
+.program-head h3 {
+    font-size: 18px;
+}
+
+.program-tag {
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #1d4ed8;
+    color: white;
+}
+
+.program-code {
+    margin: 0;
+    padding: 20px;
+    min-height: 170px;
+    overflow-x: auto;
+    background: #020617;
+    color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.program-footer {
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.program-output {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.copy-program {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.copy-program:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 800px) {
+    .program-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+
+    .topic-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 60px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .python-card {
+        width: 100%;
+        max-width: 470px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .python-card pre {
+        font-size: 12px;
+    }
+
+}
+   </style>
+   <script>
+    // Mobile Navigation
+function toggleMenu() {
+    const nav = document.getElementById("navLinks");
+
+    nav.classList.toggle("active");
+}
+
+
+// Project Modal
+function showProject(projectName) {
+
+    const modal = document.getElementById("projectModal");
+    const title = document.getElementById("modalTitle");
+
+    title.textContent = projectName;
+
+    modal.style.display = "flex";
+}
+
+
+function closeProject() {
+
+    const modal = document.getElementById("projectModal");
+
+    modal.style.display = "none";
+}
+
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+
+    const projectModal = document.getElementById("projectModal");
+    const loginModal = document.getElementById("loginModal");
+
+    if (event.target === projectModal) {
+        projectModal.style.display = "none";
+    }
+    // Prevent closing the login modal by clicking outside so the user is forced to log in
+};
+
+
+// Handle Login Form Submission
+function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim();
+    const pass = document.getElementById("loginPassword").value.trim();
+
+    if (email === "" || pass === "") {
+        alert("Please enter both email and password.");
+        return;
+    }
+
+    // Hide login modal
+    document.getElementById("loginModal").style.display = "none";
+}
+
+
+// Contact Form
+function submitForm(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (name === "" || email === "" || message === "") {
+
+        alert("Please fill in all fields.");
+
+        return;
+    }
+
+    alert(
+        "Thank you, " +
+        name +
+        "! Your message has been submitted successfully."
+    );
+
+    document.getElementById("contactForm").reset();
+}
+
+
+// Close mobile menu after clicking a link
+const links = document.querySelectorAll(".nav-links a");
+
+links.forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        document.getElementById("navLinks").classList.remove("active");
+
+    });
+
+});
+   
+// Python Programs
+function filterPrograms(category, button) {
+    const cards = document.querySelectorAll(".program-card");
+    const buttons = document.querySelectorAll(".program-filter button");
+
+    buttons.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+    button.classList.add("active");
+
+    cards.forEach(function(card) {
+        if (category === "all" || card.dataset.category === category) {
+            card.classList.remove("hidden");
+        } else {
+            card.classList.add("hidden");
+        }
+    });
+}
+
+function copyProgram(button) {
+    const code = button.closest(".program-card").querySelector(".program-code").innerText;
+
+    navigator.clipboard.writeText(code).then(function() {
+        const oldText = button.innerText;
+        button.innerText = "Copied ✓";
+
+        setTimeout(function() {
+            button.innerText = oldText;
+        }, 1500);
+    }).catch(function() {
+        alert("Copy failed. Please select and copy the code manually.");
+    });
+}
+
+    </script>
+</head>
+
+<body>
+
+    <!-- Initial Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2>Welcome Back</h2>
+            <p>Please log in to your account to access the Python Development platform.</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <span>🐍</span> PythonDev
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="small-title">WELCOME TO PYTHON DEVELOPMENT</p>
+
+            <h1>
+                Learn Python.<br>
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p>
+                Learn Python programming from basic concepts to advanced
+                development through simple explanations, projects and
+                practical examples.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#topics" class="btn primary-btn">Start Learning</a>
+                <a href="#projects" class="btn secondary-btn">Explore Projects</a>
+            </div>
+
+        </div>
+
+        <div class="python-card">
+
+            <div class="code-top">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <pre>
+<span class="purple">def</span> <span class="yellow">welcome</span>():
+    message = <span class="green">"Hello Python!"</span>
+    <span class="blue">print</span>(message)
+
+welcome()
+            </pre>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="section" id="about">
+
+        <div class="section-title">
+            <p>ABOUT PYTHON</p>
+            <h2>Why Learn Python?</h2>
+        </div>
+
+        <div class="about-container">
+
+            <div class="about-text">
+
+                <h3>Python is simple, powerful and versatile.</h3>
+
+                <p>
+                    Python is a high-level programming language known for
+                    its simple syntax and readability. It is widely used
+                    by beginners, developers, data analysts and software
+                    engineers.
+                </p>
+
+                <p>
+                    Python can be used for web development, data analysis,
+                    artificial intelligence, automation, machine learning
+                    and many other applications.
+                </p>
+
+                <a href="#roadmap" class="text-btn">
+                    View Learning Roadmap →
+                </a>
+
+            </div>
+
+            <div class="features">
+
+                <div class="feature-card">
+                    <div class="icon">🎯</div>
+                    <h3>Beginner Friendly</h3>
+                    <p>Easy syntax makes Python great for beginners.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Powerful</h3>
+                    <p>Build applications using powerful libraries.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">🌐</div>
+                    <h3>Versatile</h3>
+                    <p>Useful for web, AI, data science and automation.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">💼</div>
+                    <h3>Career Ready</h3>
+                    <p>Python skills are useful in many technology careers.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Topics Section -->
+    <section class="section topics-section" id="topics">
+
+        <div class="section-title">
+            <p>LEARNING</p>
+            <h2>Python Topics</h2>
+            <span>Learn Python step by step.</span>
+        </div>
+
+        <div class="topic-grid">
+
+            <div class="topic-card">
+                <div class="topic-number">01</div>
+                <h3>Python Basics</h3>
+                <p>Learn syntax, keywords, comments and basic programming concepts.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">02</div>
+                <h3>Variables & Data Types</h3>
+                <p>Understand variables, strings, numbers, lists, tuples and dictionaries.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">03</div>
+                <h3>Conditional Statements</h3>
+                <p>Learn how to make decisions using if, elif and else.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">04</div>
+                <h3>Loops</h3>
+                <p>Understand for loops, while loops and loop control statements.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">05</div>
+                <h3>Functions</h3>
+                <p>Create reusable blocks of code using Python functions.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">06</div>
+                <h3>Object-Oriented Programming</h3>
+                <p>Learn classes, objects, inheritance and encapsulation.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">07</div>
+                <h3>File Handling</h3>
+                <p>Learn how to read, write and manage files using Python.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">08</div>
+                <h3>Exception Handling</h3>
+                <p>Handle errors using try, except, else and finally.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">09</div>
+                <h3>NumPy & Pandas</h3>
+                <p>Explore Python libraries used for data analysis.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-number">10</div>
+                <h3>Matplotlib</h3>
+                <p>Create charts and visualizations using Python.</p>
+                <a href="#">Learn More →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+
+        <div class="section-title">
+            <p>PRACTICAL LEARNING</p>
+            <h2>Python Projects</h2>
+            <span>Practice your skills by building projects.</span>
+        </div>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <div class="project-icon">🧮</div>
+                <h3>Calculator</h3>
+                <p>Build a simple calculator using Python.</p>
+                <button onclick="showProject('Calculator')">View Project</button>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">📝</div>
+                <h3>To-Do List</h3>
+                <p>Create a simple task management application.</p>
+                <button onclick="showProject('To-Do List')">View Project</button>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🎓</div>
+                <h3>Student Management</h3>
+                <p>Manage student information using Python.</p>
+                <button onclick="showProject('Student Management System')">
+                    View Project
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">❓</div>
+                <h3>Quiz Application</h3>
+                <p>Create an interactive Python quiz application.</p>
+                <button onclick="showProject('Quiz Application')">View Project</button>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🌦️</div>
+                <h3>Weather Application</h3>
+                <p>Create a weather application using Python.</p>
+                <button onclick="showProject('Weather Application')">
+                    View Project
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">📊</div>
+                <h3>Data Analysis</h3>
+                <p>Analyze datasets using Pandas and NumPy.</p>
+                <button onclick="showProject('Data Analysis')">
+                    View Project
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Python Programs Section -->
+    <section class="section programs-section" id="programs">
+
+        <div class="section-title">
+            <p>CODING PRACTICE</p>
+            <h2>Python Programs</h2>
+            <span>Learn by reading and practicing simple Python programs.</span>
+        </div>
+
+        <div class="program-filter">
+            <button class="active" onclick="filterPrograms('all', this)">All</button>
+            <button onclick="filterPrograms('basic', this)">Basics</button>
+            <button onclick="filterPrograms('condition', this)">Conditions</button>
+            <button onclick="filterPrograms('loop', this)">Loops</button>
+            <button onclick="filterPrograms('function', this)">Functions</button>
+        </div>
+
+        <div class="program-grid">
+
+            <div class="program-card" data-category="basic">
+                <div class="program-head">
+                    <h3>Hello World</h3>
+                    <span class="program-tag">Basics</span>
+                </div>
+                <pre class="program-code">print("Hello, World!")</pre>
+                <div class="program-footer">
+                    <span class="program-output">Output: Hello, World!</span>
+                    <button class="copy-program" onclick="copyProgram(this)">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="program-card" data-category="basic">
+                <div class="program-head">
+                    <h3>Add Two Numbers</h3>
+                    <span class="program-tag">Basics</span>
+                </div>
+                <pre class="program-code">a = 10
+b = 20
+
+sum = a + b
+print("Sum =", sum)</pre>
+                <div class="program-footer">
+                    <span class="program-output">Output: Sum = 30</span>
+                    <button class="copy-program" onclick="copyProgram(this)">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="program-card" data-category="condition">
+                <div class="program-head">
+                    <h3>Even or Odd</h3>
+                    <span class="program-tag">Conditions</span>
+                </div>
+                <pre class="program-code">number = 7
+
+if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")</pre>
+                <div class="program-footer">
+                    <span class="program-output">Output: Odd</span>
+                    <button class="copy-program" onclick="copyProgram(this)">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="program-card" data-category="condition">
+                <div class="program-head">
+                    <h3>Largest of Three Numbers</h3>
+                    <span class="program-tag">Conditions</span>
+                </div>
+                <pre class="program-code">a = 15
+b = 42
+c = 27
+
+largest = max(a, b, c)
+print("Largest =", largest)</pre>
+                <div class="program-footer">
+                    <span class="program-output">Output: Largest = 42</span>
+                    <button class="copy-program" onclick="copyProgram(this)">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="program-card" data-category="loop">
+                <div class="program-head">
+                    <h3>Multiplication Table</h3>
+                    <span class="program-tag">Loops</span>
+                </div>
+                <pre class="program-code">number = 5
+
+for i in range(1, 11):
+    print(number, "x", i, "=", number * i)</pre>
+                <div class="program-footer">
+                    <span class="program-output">Output: 5 × 1 ... 5 × 10</span>
+                    <button class="copy-program" onclick="copyProgram(this)">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="program-card" data-category="loop">
+                <div class="program-head">
+                    <h3>Prime Number Check</h3>
+                    <span class="program-tag">Loops</span>
+                </div>
+                <pre class="program-code">number = 17
+
+if number &lt; 2:
+    print("Not Prime")
+else:
+    for i in range(2, int(number ** 0.5) + 1):
+        if number % i == 0:
+            print("Not Prime")
+            break
+    else:
+        print("Prime")</pre>
+                <div class="program-footer">
+                    <span class="program-output">Output: Prime</span>
+                    <button class="copy-program" onclick="copyProgram(this)">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="program-card" data-category="loop">
+                <div class="program-head">
+                    <h3>Factorial</h3>
+                    <span class="program-tag">Loops</span>
+                </div>
+                <pre class="program-code">number = 5
+factorial = 1
+
+for i in range(1, number + 1):
+    factorial *= i
+
+print("Factorial =", factorial)</pre>
+                <div class="program-footer">
+                    <span class="program-output">Output: Factorial = 120</span>
+                    <button class="copy-program" onclick="copyProgram(this)">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="program-card" data-category="function">
+                <div class="program-head">
+                    <h3>Function Example</h3>
+                    <span class="program-tag">Functions</span>
+                </div>
+                <pre class="program-code">def greet(name):
+    return "Hello, " + name
+
+message = greet("Student")
+print(message)</pre>
+                <div class="program-footer">
+                    <span class="program-output">Output: Hello, Student</span>
+                    <button class="copy-program" onclick="copyProgram(this)">Copy Code</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Roadmap -->
+    <section class="section roadmap-section" id="roadmap">
+
+        <div class="section-title">
+            <p>YOUR JOURNEY</p>
+            <h2>Python Learning Roadmap</h2>
+        </div>
+
+        <div class="roadmap">
+
+            <div class="roadmap-item">
+                <div class="roadmap-circle">1</div>
+                <div>
+                    <h3>Python Basics</h3>
+                    <p>Syntax, variables, operators and data types.</p>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-circle">2</div>
+                <div>
+                    <h3>Intermediate Python</h3>
+                    <p>Functions, modules, files and exception handling.</p>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-circle">3</div>
+                <div>
+                    <h3>Object-Oriented Programming</h3>
+                    <p>Classes, objects, inheritance and polymorphism.</p>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-circle">4</div>
+                <div>
+                    <h3>Python Libraries</h3>
+                    <p>Learn NumPy, Pandas and Matplotlib.</p>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-circle">5</div>
+                <div>
+                    <h3>Build Projects</h3>
+                    <p>Apply your knowledge through practical projects.</p>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-circle">6</div>
+                <div>
+                    <h3>Advanced Python</h3>
+                    <p>Explore web development, automation and AI.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Resources -->
+    <section class="section" id="resources">
+
+        <div class="section-title">
+            <p>LEARN MORE</p>
+            <h2>Learning Resources</h2>
+        </div>
+
+        <div class="resource-grid">
+
+            <div class="resource-card">
+                <span>📚</span>
+                <h3>Python Documentation</h3>
+                <p>Official documentation for learning Python.</p>
+                <a href="https://docs.python.org/3/" target="_blank">
+                    Visit Resource →
+                </a>
+            </div>
+
+            <div class="resource-card">
+                <span>💻</span>
+                <h3>Practice Programs</h3>
+                <p>Practice Python programming with small programs.</p>
+                <a href="#topics">Start Practice →</a>
+            </div>
+
+            <div class="resource-card">
+                <span>🚀</span>
+                <h3>Project Ideas</h3>
+                <p>Find ideas to improve your Python development skills.</p>
+                <a href="#projects">Explore Projects →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+    <section class="section contact-section" id="contact">
+
+        <div class="section-title">
+            <p>GET IN TOUCH</p>
+            <h2>Contact Us</h2>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+
+                <h3>Have a question?</h3>
+
+                <p>
+                    Send us a message and we will help you with your
+                    Python learning journey.
+                </p>
+
+                <div class="contact-detail">
+                    <span>📧</span>
+                    <p>pythondev@example.com</p>
+                </div>
+
+                <div class="contact-detail">
+                    <span>🌐</span>
+                    <p>Python Development Website</p>
+                </div>
+
+            </div>
+
+
+            <form id="contactForm" onsubmit="submitForm(event)">
+
+                <div class="input-group">
+                    <label>Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+
+                <div class="input-group">
+                    <label>Message</label>
+                    <textarea id="message" rows="5"
+                    placeholder="Write your message"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h2>🐍 PythonDev</h2>
+                <p>Learn Python. Build Your Future.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#topics">Topics</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Python Development. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- Project Popup -->
+    <div class="modal" id="projectModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" onclick="closeProject()">×</button>
+
+            <h2 id="modalTitle">Project</h2>
+
+            <p>
+                This project is designed to help students practice
+                Python programming and improve their development skills.
+            </p>
+
+            <button class="modal-btn" onclick="closeProject()">
+                Got It
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
